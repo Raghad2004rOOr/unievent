@@ -1,6 +1,6 @@
 import { and, eq, inArray } from 'drizzle-orm'
 import { UniEventApp } from '@/components/unievent/unievent-app'
-import { auth } from '@/lib/auth/server'
+import { getAuthenticatedUser } from '@/lib/auth/server'
 import { getUserProfile, type UserRole } from '@/lib/auth/profile'
 import { db } from '@/lib/db'
 import { registrations } from '@/lib/db/schema'
@@ -13,21 +13,17 @@ export default async function Page() {
   let registeredEventIds: number[] = []
 
   try {
-    const { data } = await auth.getSession()
-    if (data?.user) {
-      user = {
-        id: data.user.id,
-        name: data.user.name || data.user.email,
-        email: data.user.email,
-      }
-      const profile = await getUserProfile(data.user.id)
+    const authenticatedUser = await getAuthenticatedUser()
+    if (authenticatedUser) {
+      user = authenticatedUser
+      const profile = await getUserProfile(authenticatedUser.id)
       role = profile?.role ?? null
       if (profile) {
         const rows = await db
           .select({ eventId: registrations.eventId })
           .from(registrations)
           .where(and(
-            eq(registrations.userId, data.user.id),
+            eq(registrations.userId, authenticatedUser.id),
             inArray(registrations.status, ['registered', 'waitlisted']),
           ))
         registeredEventIds = rows.map((row) => row.eventId)
