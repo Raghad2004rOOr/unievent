@@ -1,14 +1,13 @@
 import { and, asc, count, eq } from 'drizzle-orm'
 import { NextResponse } from 'next/server'
-import { auth } from '@/lib/auth/server'
+import { getAuthenticatedUser } from '@/lib/auth/server'
 import { db } from '@/lib/db'
 import { attendance, events, registrations, users } from '@/lib/db/schema'
 
 export const dynamic = 'force-dynamic'
 
 async function getStudentId() {
-  const { data } = await auth.getSession()
-  const user = data?.user
+  const user = await getAuthenticatedUser()
   if (!user) return { id: null, response: NextResponse.json({ error: 'Sign in required.' }, { status: 401 }) }
 
   const [profile] = await db

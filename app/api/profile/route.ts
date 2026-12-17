@@ -1,13 +1,8 @@
 import { NextResponse } from 'next/server'
-import { auth } from '@/lib/auth/server'
+import { getAuthenticatedUser } from '@/lib/auth/server'
 import { createStudentProfile, getUserProfile } from '@/lib/auth/profile'
 
 export const dynamic = 'force-dynamic'
-
-async function getAuthenticatedUser() {
-  const { data } = await auth.getSession()
-  return data?.user ?? null
-}
 
 export async function GET() {
   const user = await getAuthenticatedUser()

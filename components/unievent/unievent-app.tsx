@@ -19,7 +19,8 @@ import { Card } from '@/components/ui/card'
 import { Progress } from '@/components/ui/progress'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
-import { authClient } from '@/lib/auth/client'
+import { signOut } from 'firebase/auth'
+import { clearFirebaseSession, firebaseAuth } from '@/lib/auth/client'
 import type { UserRole } from '@/lib/auth/profile'
 
 type View = 'discover' | 'tickets' | 'create' | 'checkin' | 'attendees' | 'approvals' | 'analytics'
@@ -2729,11 +2730,8 @@ export function UniEventApp({
     }
 
     try {
-      const { error } = await authClient.signOut()
-      if (error) {
-        notify(ar ? 'تعذر تسجيل الخروج. حاولي مرة أخرى.' : 'Unable to sign out. Please try again.')
-        return
-      }
+      await signOut(firebaseAuth)
+      await clearFirebaseSession()
       setAuthUser(null)
       setAuthRole(null)
       window.location.assign('/')
