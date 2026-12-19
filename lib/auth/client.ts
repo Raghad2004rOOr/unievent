@@ -5,7 +5,7 @@ import { getAuth } from 'firebase/auth'
 import type { User } from 'firebase/auth'
 
 const firebaseConfig = {
-  apiKey: 'AIzaSyD63pgebEGyHaZuV7n5HpnSwLhr5HeTaSc',
+  apiKey: 'AIzaSyD63pgebEGyHaZuV7n5HpnSwlr5HeTaSc',
   authDomain: 'unievents-fc5fd.firebaseapp.com',
   projectId: 'unievents-fc5fd',
   appId: '1:739435139202:web:9a62a5789d383f9ba2249b',
